@@ -1,0 +1,275 @@
+/* --------------------------------
+   ベース設定
+-------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Noto+Sans+JP:wght@400;500&display=swap');
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background-color: #fafafa;
+  color: #222;
+  margin: 0;
+  line-height: 1.8;
+}
+
+#container {
+  max-width: 1100px;
+  margin: 0 auto;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* --------------------------------
+   ヘッダー
+-------------------------------- */
+header {
+  background-color: #f8f8f8;
+  border-bottom: 3px solid #1f3b2c;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header address {
+  font-style: normal;
+  color: #444;
+  font-size: 0.9rem;
+}
+
+#logo a {
+  text-decoration: none;
+  color: #1f3b2c;
+  font-family: 'Cinzel', serif;
+  font-size: 2.5rem;
+  letter-spacing: 0.08em;
+  transition: color 0.3s ease;
+}
+
+#logo a:hover {
+  color: #3f5d47;
+}
+
+/* --------------------------------
+   メイン画像
+-------------------------------- */
+#mainimg img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --------------------------------
+   コンテンツ
+-------------------------------- */
+#contents {
+  padding: 40px;
+}
+
+/* 見出し */
+h2 {
+  font-family: 'Cinzel', 'Noto Sans JP', serif;
+  color: #1f3b2c;
+  border-bottom: 2px solid #1f3b2c;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+}
+
+/* テキスト */
+section p {
+  margin-bottom: 1.2em;
+}
+
+section ul {
+  margin-bottom: 1.5em;
+  padding-left: 1.2em;
+}
+
+section ul li {
+  margin-bottom: 0.5em;
+}
+
+/* --------------------------------
+   お知らせリスト
+-------------------------------- */
+.new dt {
+  font-weight: bold;
+  color: #1f3b2c;
+  margin-top: 1em;
+}
+
+.new dd {
+  margin-left: 0;
+  border-left: 3px solid #1f3b2c;
+  padding-left: 0.8em;
+  margin-bottom: 0.5em;
+}
+
+/* --------------------------------
+   メニュー（PC時）
+-------------------------------- */
+#menubar {
+  background-color: #f4f4f4;
+  border-top: 2px solid #1f3b2c;
+  padding: 20px 40px;
+}
+
+#menubar h3 {
+  font-family: 'Cinzel', serif;
+  color: #1f3b2c;
+  margin-bottom: 15px;
+  letter-spacing: 0.05em;
+}
+
+#menubar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#menubar li {
+  margin-bottom: 10px;
+}
+
+#menubar a {
+  text-decoration: none;
+  color: #1f3b2c;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+#menubar a:hover {
+  color: #3f5d47;
+}
+
+/* --------------------------------
+   フッター
+-------------------------------- */
+footer {
+  background-color: #1f3b2c;
+  color: #f8f8f8;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 0.85rem;
+}
+
+footer a {
+  color: #eaeaea;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------
+   ページトップボタン
+-------------------------------- */
+.pagetop {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+.pagetop a {
+  display: inline-block;
+  background-color: #1f3b2c;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: background 0.3s;
+}
+
+.pagetop a:hover {
+  background-color: #3f5d47;
+}
+
+/* --------------------------------
+   ハンバーガーアイコン
+-------------------------------- */
+#menubar_hdr {
+  display: none; /* PCでは非表示 */
+}
+
+.menu-icon {
+  width: 28px;
+  cursor: pointer;
+}
+
+.menu-icon span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: #1f3b2c;
+  margin: 6px 0;
+  transition: 0.4s;
+}
+
+/* --------------------------------
+   スマホ対応
+-------------------------------- */
+@media screen and (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  #logo a {
+    font-size: 2rem;
+  }
+
+  #contents {
+    padding: 20px;
+  }
+
+  #menubar {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 100vh;
+    background-color: #f9f9f9;
+    box-shadow: -3px 0 10px rgba(0,0,0,0.15);
+    padding: 60px 20px;
+    z-index: 1000;
+  }
+
+  #menubar.active {
+    display: block;
+  }
+
+  #menubar_hdr {
+    display: block;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+  }
+
+  #menubar a {
+    display: block;
+    padding: 10px 0;
+    color: #1f3b2c;
+    border-bottom: 1px solid #ccc;
+  }
+
+  #menubar a:hover {
+    background-color: #e8e8e8;
+  }
+
+  /* ハンバーガー変形アニメーション */
+  .menu-icon.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .menu-icon.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-icon.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+}
